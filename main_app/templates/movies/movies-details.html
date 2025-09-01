@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>{{movie.name}}</h1>
+    <p>Release Date: {{movie.release_date}}</p>
+    <p>Language: {{movie.language}}</p>
+    <p>Director: {{movie.director}}</p>
+    <a href='{% url "movies_update" movie.pk %}'>Update</a>
+    <form action='{% url "movies_delete" movie.pk%}' method='post'>
+        {% csrf_token %}
+        <button>Delete</button>
+    </form>
+{% endblock %}

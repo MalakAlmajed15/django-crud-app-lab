@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {% load static %}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movies📽️</title>
+  {% comment %} <link rel="stylesheet" href="{% static 'styles.css' %}">  <!-- adjust path if needed --> {% endcomment %}
+</head>
+<body>
+  <nav>
+    {% if user.is_authenticated %}
+      <h1>Welcome, {{ user.username }}</h1>
+      <a href="{% url 'homepage' %}">Home</a>
+      <a href="{% url 'movies_create' %}">Add movie</a>
+      <a href="{% url 'directors_create' %}">Add director</a>
+    <a href="{% url 'movies_list' %}">Movies</a>
+    <a href="{% url 'directors_list' %}">Directors</a>
+      <form action="{% url 'logout' %}" method="post" style="display:inline">
+        {% csrf_token %}
+        <button>Logout</button>
+      </form>
+    {% else %}
+      <a href="{% url 'login' %}">Login</a>
+      <a href="{% url 'signup' %}">Sign up</a>
+    {% endif %}
+  </nav>
+
+  <main class="page">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

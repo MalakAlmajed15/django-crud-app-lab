@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>{{director.name}}</h1>
+    <p>First Name: {{director.first_name}}</p>
+    <p>Last Name: {{director.last_name}}</p>
+    <a href='{% url "directors_update" director.pk %}'>Update</a>
+    <form action='{% url "directors_delete" director.pk%}' method='post'>
+        {% csrf_token %}
+        <button>Delete</button>
+    </form>
+    <h2>Movies</h2>
+    <ul>
+        {% for movie in director.movies.all %}
+        <li><a href='{% url "movies_details" movie.pk %}'>{{movie.name}}</a></li>
+        {% empty %}
+        <li>No movies</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
